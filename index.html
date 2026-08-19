@@ -1,1 +1,3710 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>عسل رحمانی | رزومه</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root{
+    --ink:#171522;
+    --ink-soft:#686477;
+
+    --paper:#ffffff;
+    --paper-soft:#faf9ff;
+
+    --panel:#f5f2ff;
+    --panel-line:#e8e2fa;
+
+    --primary:#7657e8;
+    --primary-dark:#4e32b4;
+
+    --accent:#ff7054;
+    --teal:#20b8a5;
+    --gold:#ffb52d;
+
+    --dark:#0d0b16;
+    --dark-2:#151222;
+
+    --font-display:'Vazirmatn',sans-serif;
+    --font-body:'Vazirmatn',sans-serif;
+
+    --radius:22px;
+    --transition:.25s cubic-bezier(.4,0,.2,1);
+
+    --shadow:
+        0 30px 80px rgba(10,7,25,.18),
+        0 8px 25px rgba(10,7,25,.08);
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:var(--font-body);
+    background:
+        radial-gradient(circle at 10% 5%,rgba(118,87,232,.22),transparent 32%),
+        radial-gradient(circle at 90% 0%,rgba(255,112,84,.16),transparent 28%),
+        radial-gradient(circle at 50% 100%,rgba(32,184,165,.12),transparent 35%),
+        #0d0b16;
+
+    color:var(--ink);
+    min-height:100vh;
+    padding:90px 18px 100px;
+}
+
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.toolbar{
+    position:fixed;
+    top:14px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:max-content;
+    max-width:calc(100% - 24px);
+
+    z-index:1000;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:7px;
+
+    padding:7px;
+
+    background:rgba(19,16,31,.88);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    border-radius:18px;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.3),
+        inset 0 1px rgba(255,255,255,.05);
+}
+
+.toolbar button{
+    border:0;
+
+    background:transparent;
+
+    color:#fff;
+
+    font-family:var(--font-body);
+
+    font-size:12px;
+    font-weight:600;
+
+    padding:9px 13px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+    transition:var(--transition);
+}
+
+.toolbar button:hover{
+    background:rgba(255,255,255,.09);
+    transform:translateY(-1px);
+}
+
+.toolbar button.active{
+    background:var(--accent);
+    box-shadow:0 5px 18px rgba(255,112,84,.25);
+}
+
+.toolbar button:active{
+    transform:scale(.96);
+}
+
+.toolbar .divider{
+    width:1px;
+    height:24px;
+    background:rgba(255,255,255,.12);
+}
+
+.toolbar .status{
+    padding:0 10px;
+
+    color:rgba(255,255,255,.5);
+
+    font-size:11px;
+
+    white-space:nowrap;
+}
+
+
+/* =========================================================
+   DESIGN PANEL
+========================================================= */
+
+.design-panel{
+    position:fixed;
+
+    top:76px;
+    right:18px;
+
+    z-index:999;
+
+    width:260px;
+
+    padding:20px;
+
+    display:none;
+
+    flex-direction:column;
+    gap:15px;
+
+    color:#fff;
+
+    background:rgba(20,17,33,.96);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    border-radius:18px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.45);
+}
+
+.design-panel.open{
+    display:flex;
+    animation:panelIn .25s ease;
+}
+
+@keyframes panelIn{
+    from{
+        opacity:0;
+        transform:translateY(-8px) scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+.design-panel h4{
+    font-size:13px;
+    color:rgba(255,255,255,.75);
+}
+
+.design-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    font-size:12px;
+}
+
+.design-row input[type=color]{
+    width:40px;
+    height:30px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:8px;
+
+    background:transparent;
+
+    cursor:pointer;
+}
+
+.design-panel select{
+    width:100%;
+
+    padding:9px 11px;
+
+    border-radius:9px;
+
+    border:1px solid rgba(255,255,255,.1);
+
+    background:rgba(255,255,255,.07);
+
+    color:#fff;
+
+    font-family:var(--font-body);
+}
+
+.design-panel select option{
+    color:#111;
+}
+
+.reset-btn{
+    border:1px solid rgba(255,255,255,.12);
+
+    background:rgba(255,255,255,.06);
+
+    color:#fff;
+
+    padding:9px;
+
+    border-radius:9px;
+
+    font-family:var(--font-body);
+
+    cursor:pointer;
+}
+
+
+/* =========================================================
+   RESUME PAGE
+========================================================= */
+
+.page{
+    width:100%;
+    max-width:1050px;
+
+    margin:0 auto;
+
+    background:var(--paper);
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    position:relative;
+
+    min-height:285px;
+
+    padding:55px 55px 45px;
+
+    display:flex;
+    align-items:center;
+
+    gap:30px;
+
+    overflow:hidden;
+
+    color:#fff;
+
+    background:
+        radial-gradient(circle at 85% 20%,rgba(255,255,255,.16),transparent 25%),
+        radial-gradient(circle at 15% 100%,rgba(255,255,255,.08),transparent 25%),
+        linear-gradient(
+            125deg,
+            #ff7054 0%,
+            #8b62ed 50%,
+            #4d31b3 100%
+        );
+}
+
+.hero::before{
+    content:"";
+
+    position:absolute;
+
+    width:420px;
+    height:420px;
+
+    left:-180px;
+    bottom:-280px;
+
+    border-radius:50%;
+
+    border:80px solid rgba(255,255,255,.06);
+}
+
+.hero::after{
+    content:"";
+
+    position:absolute;
+
+    width:300px;
+    height:300px;
+
+    right:-130px;
+    top:-170px;
+
+    border-radius:50%;
+
+    border:60px solid rgba(255,255,255,.06);
+}
+
+.hero-meta{
+    position:absolute;
+
+    top:20px;
+    right:35px;
+
+    z-index:3;
+
+    display:flex;
+
+    gap:20px;
+
+    font-size:10px;
+
+    color:rgba(255,255,255,.65);
+}
+
+.hero-meta b{
+    color:#fff;
+}
+
+
+/* =========================================================
+   VECTOR AVATAR
+========================================================= */
+
+.avatar{
+    position:relative;
+
+    width:145px;
+    height:145px;
+
+    flex:0 0 145px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:38px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.25),
+            rgba(255,255,255,.08)
+        );
+
+    border:1px solid rgba(255,255,255,.25);
+
+    box-shadow:
+        0 20px 40px rgba(42,21,90,.22),
+        inset 0 1px rgba(255,255,255,.25);
+
+    overflow:hidden;
+
+    z-index:2;
+}
+
+.avatar svg{
+    width:128px;
+    height:128px;
+
+    display:block;
+}
+
+.avatar .cam{
+    position:absolute;
+
+    right:8px;
+    bottom:8px;
+
+    width:31px;
+    height:31px;
+
+    display:none;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    border:2px solid #fff;
+
+    background:#191525;
+
+    color:#fff;
+
+    font-size:13px;
+
+    cursor:pointer;
+}
+
+body.editing .avatar .cam{
+    display:flex;
+}
+
+
+/* =========================================================
+   HERO TEXT
+========================================================= */
+
+.hero-text{
+    position:relative;
+
+    z-index:2;
+
+    flex:1;
+}
+
+.hero-text h1{
+    font-family:var(--font-display);
+
+    font-size:34px;
+
+    line-height:1.2;
+
+    font-weight:900;
+
+    margin-bottom:7px;
+}
+
+.role{
+    font-size:16px;
+
+    font-weight:700;
+
+    color:rgba(255,255,255,.95);
+
+    margin-bottom:10px;
+}
+
+.role-sub{
+    max-width:650px;
+
+    font-size:12.5px;
+
+    line-height:2;
+
+    color:rgba(255,255,255,.78);
+}
+
+.badge-row{
+    display:flex;
+
+    gap:7px;
+
+    flex-wrap:wrap;
+
+    margin-top:16px;
+}
+
+.badge{
+    padding:6px 13px;
+
+    border-radius:999px;
+
+    font-size:10.5px;
+
+    font-weight:600;
+
+    color:#fff;
+
+    background:rgba(255,255,255,.13);
+
+    border:1px solid rgba(255,255,255,.22);
+
+    backdrop-filter:blur(8px);
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.layout{
+    display:grid;
+
+    grid-template-columns:minmax(0,1fr) 290px;
+}
+
+.main-col{
+    padding:40px 42px;
+}
+
+.side-col{
+    padding:40px 27px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f7f4ff 0%,
+            #fbfaff 100%
+        );
+
+    border-right:1px solid var(--panel-line);
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.sec{
+    margin-bottom:38px;
+}
+
+.sec:last-child{
+    margin-bottom:0;
+}
+
+.sec-title{
+    display:flex;
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:19px;
+
+    font-family:var(--font-display);
+
+    font-size:15px;
+
+    font-weight:900;
+
+    color:var(--ink);
+}
+
+.sec-title::before{
+    content:"";
+
+    width:9px;
+    height:25px;
+
+    border-radius:8px;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--accent),
+            var(--primary)
+        );
+}
+
+.sec-title::after{
+    content:"";
+
+    flex:1;
+
+    height:1px;
+
+    background:linear-gradient(
+        90deg,
+        var(--panel-line),
+        transparent
+    );
+}
+
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.bio{
+    font-size:13px;
+
+    line-height:2.15;
+
+    color:var(--ink-soft);
+
+    padding-right:18px;
+
+    border-right:2px solid #eee9ff;
+}
+
+
+/* =========================================================
+   EXPERIENCE
+========================================================= */
+
+.item{
+    position:relative;
+
+    padding:0 0 22px;
+
+    margin-bottom:22px;
+
+    border-bottom:1px dashed #e5def8;
+}
+
+.item:last-child{
+    margin-bottom:0;
+    padding-bottom:0;
+    border-bottom:0;
+}
+
+.item-top{
+    display:flex;
+
+    justify-content:space-between;
+    align-items:flex-start;
+
+    gap:12px;
+}
+
+.item-role{
+    font-size:14px;
+
+    font-weight:800;
+
+    color:var(--ink);
+
+    line-height:1.7;
+}
+
+.item-date{
+    flex-shrink:0;
+
+    font-size:10.5px;
+
+    font-weight:700;
+
+    color:var(--teal);
+
+    background:#eafaf7;
+
+    padding:5px 9px;
+
+    border-radius:7px;
+}
+
+.item-sub{
+    margin-top:3px;
+
+    font-size:11.5px;
+
+    color:var(--primary);
+}
+
+.item-desc{
+    margin-top:8px;
+
+    font-size:12px;
+
+    line-height:2;
+
+    color:var(--ink-soft);
+}
+
+
+/* =========================================================
+   EDUCATION
+========================================================= */
+
+.edu-title{
+    font-size:13px;
+
+    font-weight:800;
+
+    line-height:1.8;
+}
+
+.edu-sub{
+    margin-top:2px;
+
+    font-size:11.5px;
+
+    color:var(--ink-soft);
+}
+
+.edu-extra{
+    margin-top:5px;
+
+    display:inline-block;
+
+    font-size:10.5px;
+
+    color:var(--teal);
+
+    font-weight:700;
+
+    background:#eafaf7;
+
+    padding:4px 8px;
+
+    border-radius:6px;
+}
+
+
+/* =========================================================
+   CHIPS
+========================================================= */
+
+.chips{
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+}
+
+.chip{
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:7px 9px 7px 12px;
+
+    border:1px solid var(--panel-line);
+
+    background:#fff;
+
+    border-radius:10px;
+
+    font-size:11.5px;
+
+    transition:var(--transition);
+}
+
+.chip:hover{
+    transform:translateY(-2px);
+
+    border-color:#d9cefa;
+
+    box-shadow:0 6px 16px rgba(73,47,150,.08);
+}
+
+.chip .lvl{
+    font-size:9.5px;
+
+    color:var(--teal);
+
+    font-weight:700;
+
+    background:#eafaf7;
+
+    padding:3px 7px;
+
+    border-radius:6px;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.side-col .sec-title{
+    font-size:13px;
+
+    margin-bottom:14px;
+}
+
+.side-col .sec-title::before{
+    width:7px;
+    height:20px;
+}
+
+.info-box{
+    background:#fff;
+
+    border:1px solid var(--panel-line);
+
+    border-radius:14px;
+
+    padding:6px 13px;
+
+    box-shadow:0 5px 20px rgba(50,30,100,.025);
+}
+
+.info-row{
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+    gap:10px;
+
+    padding:9px 0;
+
+    border-bottom:1px solid #f0ecfa;
+
+    font-size:11.5px;
+}
+
+.info-row:last-child{
+    border-bottom:0;
+}
+
+.info-row .k{
+    color:var(--ink-soft);
+}
+
+.info-row .v{
+    font-weight:700;
+
+    text-align:left;
+}
+
+
+/* =========================================================
+   STAT
+========================================================= */
+
+.stat-box{
+    position:relative;
+
+    overflow:hidden;
+
+    padding:22px 15px;
+
+    border-radius:17px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--primary-dark)
+        );
+
+    color:#fff;
+
+    text-align:center;
+
+    box-shadow:0 15px 30px rgba(78,50,180,.18);
+}
+
+.stat-box::before{
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    border:25px solid rgba(255,255,255,.07);
+
+    right:-45px;
+    bottom:-60px;
+}
+
+.stat-box .num{
+    position:relative;
+
+    font-size:28px;
+
+    font-weight:900;
+}
+
+.stat-box .lbl{
+    position:relative;
+
+    margin-top:3px;
+
+    font-size:10.5px;
+
+    color:rgba(255,255,255,.72);
+}
+
+
+/* =========================================================
+   PORTFOLIO
+========================================================= */
+
+.portfolio-section{
+    padding:0 42px 42px;
+}
+
+.portfolio-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,minmax(0,1fr));
+
+    gap:12px;
+}
+
+.pf-card{
+    position:relative;
+
+    padding:16px;
+
+    min-height:95px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    gap:5px;
+
+    background:#fff;
+
+    border:1px solid var(--panel-line);
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    transition:var(--transition);
+}
+
+.pf-card::before{
+    content:"";
+
+    position:absolute;
+
+    right:0;
+    top:0;
+
+    width:3px;
+    height:100%;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--accent),
+            var(--primary)
+        );
+
+    opacity:.7;
+}
+
+.pf-card:hover{
+    transform:translateY(-4px);
+
+    border-color:#d8cdf8;
+
+    box-shadow:
+        0 14px 30px rgba(57,38,120,.08);
+}
+
+.pf-name{
+    font-size:12.5px;
+
+    font-weight:800;
+
+    color:var(--ink);
+}
+
+.pf-card a{
+    color:var(--primary);
+
+    font-size:10.5px;
+
+    text-decoration:none;
+
+    direction:ltr;
+
+    text-align:right;
+
+    word-break:break-all;
+}
+
+.pf-card a:hover{
+    text-decoration:underline;
+}
+
+
+/* =========================================================
+   EDIT MODE
+========================================================= */
+
+[contenteditable="true"]{
+    outline:2px dashed transparent;
+
+    border-radius:5px;
+
+    transition:var(--transition);
+}
+
+body.editing [contenteditable="true"]:hover{
+    outline-color:rgba(32,184,165,.45);
+
+    background:rgba(32,184,165,.04);
+}
+
+body.editing [contenteditable="true"]:focus{
+    outline-color:var(--accent);
+
+    background:rgba(255,112,84,.05);
+}
+
+
+/* =========================================================
+   DELETE BUTTON
+========================================================= */
+
+.del-btn{
+    position:absolute;
+
+    top:-9px;
+    right:-8px;
+
+    z-index:10;
+
+    width:23px;
+    height:23px;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:#ff4e4e;
+
+    color:#fff;
+
+    font-size:11px;
+
+    cursor:pointer;
+
+    box-shadow:0 4px 12px rgba(255,78,78,.25);
+}
+
+body.editing .del-btn{
+    display:flex;
+}
+
+.del-btn:hover{
+    transform:scale(1.12);
+}
+
+
+/* =========================================================
+   ADD BUTTON
+========================================================= */
+
+.add-btn{
+    display:none;
+
+    width:100%;
+
+    margin-top:12px;
+
+    padding:10px;
+
+    border:1px dashed var(--primary);
+
+    border-radius:10px;
+
+    background:rgba(118,87,232,.035);
+
+    color:var(--primary-dark);
+
+    font-family:var(--font-body);
+
+    font-size:11.5px;
+
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+body.editing .add-btn{
+    display:block;
+}
+
+.add-btn:hover{
+    background:rgba(118,87,232,.08);
+}
+
+
+/* =========================================================
+   CHIP DELETE
+========================================================= */
+
+.del-chip{
+    display:none;
+
+    border:0;
+
+    background:none;
+
+    color:#e64b4b;
+
+    cursor:pointer;
+}
+
+body.editing .del-chip{
+    display:inline;
+}
+
+
+/* =========================================================
+   HINT
+========================================================= */
+
+.hint{
+    max-width:1050px;
+
+    margin:15px auto 0;
+
+    text-align:center;
+
+    color:rgba(255,255,255,.4);
+
+    font-size:10.5px;
+
+    line-height:1.8;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:850px){
+
+    .layout{
+        grid-template-columns:1fr;
+    }
+
+    .side-col{
+        border-right:0;
+
+        border-top:1px solid var(--panel-line);
+
+        display:grid;
+
+        grid-template-columns:repeat(2,1fr);
+
+        gap:25px;
+    }
+
+    .side-col .sec{
+        margin-bottom:0;
+    }
+
+    .portfolio-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+
+@media(max-width:650px){
+
+    body{
+        padding:75px 8px 70px;
+    }
+
+    .toolbar{
+        width:calc(100% - 16px);
+
+        overflow-x:auto;
+
+        justify-content:flex-start;
+    }
+
+    .toolbar button{
+        flex-shrink:0;
+
+        padding:8px 10px;
+
+        font-size:10.5px;
+    }
+
+    .toolbar .status{
+        display:none;
+    }
+
+    .design-panel{
+        right:8px;
+        left:8px;
+
+        width:auto;
+
+        top:70px;
+    }
+
+    .page{
+        border-radius:20px;
+    }
+
+    .hero{
+        min-height:auto;
+
+        padding:38px 22px 32px;
+
+        flex-direction:column;
+
+        text-align:center;
+    }
+
+    .hero-meta{
+        position:static;
+
+        justify-content:center;
+
+        flex-wrap:wrap;
+
+        margin-bottom:4px;
+    }
+
+    .avatar{
+        width:115px;
+        height:115px;
+
+        flex-basis:115px;
+
+        border-radius:32px;
+    }
+
+    .avatar svg{
+        width:105px;
+        height:105px;
+    }
+
+    .hero-text h1{
+        font-size:27px;
+    }
+
+    .role{
+        font-size:13px;
+    }
+
+    .role-sub{
+        font-size:11px;
+    }
+
+    .badge-row{
+        justify-content:center;
+    }
+
+    .main-col{
+        padding:28px 20px;
+    }
+
+    .side-col{
+        display:block;
+
+        padding:28px 20px;
+    }
+
+    .side-col .sec{
+        margin-bottom:30px;
+    }
+
+    .portfolio-section{
+        padding:0 20px 30px;
+    }
+
+    .portfolio-grid{
+        grid-template-columns:1fr;
+    }
+
+    .item-top{
+        flex-direction:column;
+        gap:5px;
+    }
+
+    .item-date{
+        align-self:flex-start;
+    }
+
+    .sec{
+        margin-bottom:32px;
+    }
+}
+
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print{
+
+    body{
+        padding:0;
+
+        background:#fff;
+    }
+
+    .toolbar,
+    .design-panel,
+    .hint,
+    .del-btn,
+    .add-btn,
+    .del-chip{
+        display:none!important;
+    }
+
+    .page{
+        max-width:none;
+
+        margin:0;
+
+        border-radius:0;
+
+        box-shadow:none;
+    }
+
+    .hero{
+        break-inside:avoid;
+    }
+
+    .item,
+    .pf-card{
+        break-inside:avoid;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     TOOLBAR
+===================================================== -->
+
+<div class="toolbar">
+
+    <button id="btnEdit">
+        🔓
+        <span>ویرایش</span>
+    </button>
+
+    <button id="btnDesign">
+        🎨
+        <span>طراحی</span>
+    </button>
+
+    <button id="btnSave">
+        💾
+        <span>ذخیره</span>
+    </button>
+
+    <button id="btnPrint">
+        🖨️
+        <span>PDF</span>
+    </button>
+
+    <div class="divider"></div>
+
+    <span class="status" id="statusText">
+        👁️ حالت نمایش
+    </span>
+
+</div>
+
+
+<!-- =====================================================
+     DESIGN PANEL
+===================================================== -->
+
+<div class="design-panel" id="designPanel">
+
+    <h4>🎨 رنگ‌بندی</h4>
+
+    <div class="design-row">
+        <span>رنگ اصلی</span>
+        <input type="color" id="cPrimary" value="#7657E8">
+    </div>
+
+    <div class="design-row">
+        <span>رنگ تأکیدی</span>
+        <input type="color" id="cSunset" value="#FF7054">
+    </div>
+
+    <div class="design-row">
+        <span>رنگ فیروزه‌ای</span>
+        <input type="color" id="cTeal" value="#20B8A5">
+    </div>
+
+    <div class="design-row">
+        <span>رنگ متن</span>
+        <input type="color" id="cInk" value="#171522">
+    </div>
+
+    <h4>🔤 فونت</h4>
+
+    <select id="fontSelect">
+
+        <option value="'Vazirmatn',sans-serif">
+            وزیرمتن
+        </option>
+
+        <option value="'Estedad',sans-serif">
+            استعداد
+        </option>
+
+    </select>
+
+    <button class="reset-btn" id="btnReset">
+        ↺ بازگشت به حالت پیش‌فرض
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+     RESUME
+===================================================== -->
+
+<div class="page" id="resumePage">
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<header class="hero">
+
+    <div class="hero-meta">
+
+        <span>
+            بروزرسانی:
+            <b contenteditable="true">
+                ۲۶ دی ۱۴۰۴
+            </b>
+        </span>
+
+        <span>
+            شناسه:
+            <b contenteditable="true">
+                JV-30438369
+            </b>
+        </span>
+
+    </div>
+
+
+    <!-- VECTOR GIRL -->
+
+    <div class="avatar" id="avatarBox">
+
+        <svg viewBox="0 0 200 200"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <!-- background -->
+            <circle
+                cx="100"
+                cy="100"
+                r="98"
+                fill="#ffffff"
+                opacity=".08"/>
+
+            <!-- hair back -->
+            <path
+                d="M45 83
+                   C27 66 35 37 59 32
+                   C61 12 88 10 99 28
+                   C116 6 146 18 144 40
+                   C168 41 178 69 157 83
+                   L151 126
+                   L48 126Z"
+                fill="#32254d"/>
+
+            <!-- curls -->
+            <circle cx="45" cy="60" r="18" fill="#3b2b58"/>
+            <circle cx="38" cy="82" r="16" fill="#3b2b58"/>
+            <circle cx="46" cy="104" r="17" fill="#3b2b58"/>
+            <circle cx="155" cy="59" r="18" fill="#3b2b58"/>
+            <circle cx="164" cy="82" r="16" fill="#3b2b58"/>
+            <circle cx="154" cy="105" r="18" fill="#3b2b58"/>
+
+            <!-- neck -->
+            <path
+                d="M83 126 L83 143
+                   C83 151 117 151 117 143
+                   L117 126Z"
+                fill="#d99576"/>
+
+            <!-- face -->
+            <path
+                d="M61 64
+                   C61 42 139 42 139 64
+                   L136 105
+                   C133 125 119 137 100 137
+                   C81 137 67 125 64 105Z"
+                fill="#f1b08e"/>
+
+            <!-- hair front -->
+            <path
+                d="M58 72
+                   C49 51 64 28 86 31
+                   C101 14 131 25 137 44
+                   C148 52 145 76 137 84
+                   C129 71 120 62 108 58
+                   C96 67 78 69 58 72Z"
+                fill="#392957"/>
+
+            <!-- curl details -->
+            <circle cx="68" cy="45" r="10" fill="#4b356c"/>
+            <circle cx="87" cy="35" r="11" fill="#4b356c"/>
+            <circle cx="112" cy="35" r="11" fill="#4b356c"/>
+            <circle cx="131" cy="48" r="10" fill="#4b356c"/>
+
+            <!-- eyes -->
+            <ellipse cx="82" cy="91" rx="4" ry="5" fill="#28202f"/>
+            <ellipse cx="118" cy="91" rx="4" ry="5" fill="#28202f"/>
+
+            <!-- eyebrows -->
+            <path
+                d="M73 82 Q82 77 91 82"
+                fill="none"
+                stroke="#392957"
+                stroke-width="3"
+                stroke-linecap="round"/>
+
+            <path
+                d="M109 82 Q118 77 127 82"
+                fill="none"
+                stroke="#392957"
+                stroke-width="3"
+                stroke-linecap="round"/>
+
+            <!-- nose -->
+            <path
+                d="M100 91 L96 105 Q100 108 105 105"
+                fill="none"
+                stroke="#c77f67"
+                stroke-width="2"
+                stroke-linecap="round"/>
+
+            <!-- smile -->
+            <path
+                d="M90 113 Q100 121 110 113"
+                fill="none"
+                stroke="#a94e5b"
+                stroke-width="3"
+                stroke-linecap="round"/>
+
+            <!-- glasses -->
+            <rect
+                x="66"
+                y="83"
+                width="29"
+                height="20"
+                rx="8"
+                fill="none"
+                stroke="#4d3a63"
+                stroke-width="3"/>
+
+            <rect
+                x="105"
+                y="83"
+                width="29"
+                height="20"
+                rx="8"
+                fill="none"
+                stroke="#4d3a63"
+                stroke-width="3"/>
+
+            <path
+                d="M95 90 Q100 87 105 90"
+                fill="none"
+                stroke="#4d3a63"
+                stroke-width="3"/>
+
+            <!-- body -->
+            <path
+                d="M55 200
+                   C58 158 72 144 100 144
+                   C128 144 142 158 145 200Z"
+                fill="#7256d9"/>
+
+            <!-- shirt -->
+            <path
+                d="M83 145
+                   L100 163
+                   L117 145
+                   L125 151
+                   L100 178
+                   L75 151Z"
+                fill="#ffffff"
+                opacity=".95"/>
+
+            <!-- laptop -->
+            <rect
+                x="55"
+                y="163"
+                width="90"
+                height="48"
+                rx="5"
+                fill="#242032"/>
+
+            <rect
+                x="62"
+                y="169"
+                width="76"
+                height="34"
+                rx="3"
+                fill="#8c74ef"/>
+
+            <!-- website UI -->
+            <rect
+                x="67"
+                y="174"
+                width="26"
+                height="4"
+                rx="2"
+                fill="#fff"
+                opacity=".8"/>
+
+            <rect
+                x="67"
+                y="182"
+                width="48"
+                height="3"
+                rx="1"
+                fill="#fff"
+                opacity=".55"/>
+
+            <rect
+                x="67"
+                y="190"
+                width="32"
+                height="7"
+                rx="2"
+                fill="#ff7054"/>
+
+            <rect
+                x="102"
+                y="190"
+                width="28"
+                height="7"
+                rx="2"
+                fill="#fff"
+                opacity=".6"/>
+
+            <path
+                d="M45 211 H155"
+                stroke="#171321"
+                stroke-width="7"
+                stroke-linecap="round"/>
+
+        </svg>
+
+
+        <div class="cam" id="camBtn">
+            📷
+        </div>
+
+        <input
+            type="file"
+            id="avatarInput"
+            accept="image/*"
+            style="display:none"
+        >
+
+    </div>
+
+
+    <div class="hero-text">
+
+        <h1 contenteditable="true">
+            عسل رحمانی
+        </h1>
+
+        <div class="role" contenteditable="true">
+            طراح و ادمین سایت وردپرسی
+        </div>
+
+        <div class="role-sub" contenteditable="true">
+            حدود ۱ سال تجربه‌ی عملی در طراحی، راه‌اندازی و
+            پشتیبانی سایت‌های فروشگاهی و شرکتی با وردپرس،
+            همراه با آشنایی عملی با سئوی پایه.
+        </div>
+
+        <div class="badge-row">
+
+            <span class="badge" contenteditable="true">
+                وردپرس پیشرفته
+            </span>
+
+            <span class="badge" contenteditable="true">
+                طراحی UI
+            </span>
+
+            <span class="badge" contenteditable="true">
+                سئوی پایه
+            </span>
+
+            <span class="badge" contenteditable="true">
+                Elementor
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     CONTENT
+===================================================== -->
+
+<div class="layout">
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main-col">
+
+
+<!-- ABOUT -->
+
+<section class="sec">
+
+    <h2 class="sec-title">
+        درباره من
+    </h2>
+
+    <p class="bio" contenteditable="true">
+
+        طراح سایت وردپرسی و ادمین سایت با تجربه‌ی عملی
+        در طراحی، راه‌اندازی و پشتیبانی فروشگاه‌های اینترنتی
+        و سایت‌های شرکتی. در پروژه‌های اخیر بخشی از نیازهای
+        اختصاصی سایت‌ها را نیز با کمک ابزارهای هوش مصنوعی
+        شخصی‌سازی و پیاده‌سازی می‌کنم و با اصول سئوی پایه
+        هم آشنایی عملی دارم.
+
+    </p>
+
+</section>
+
+
+<!-- EXPERIENCE -->
+
+<section class="sec">
+
+    <h2 class="sec-title">
+        سوابق شغلی
+    </h2>
+
+
+    <div id="expList">
+
+
+        <div class="item">
+
+            <button class="del-btn">✕</button>
+
+            <div class="item-top">
+
+                <div class="item-role" contenteditable="true">
+                    طراح سایت وردپرسی — دیجیتال مارکتینگ دیما هلد
+                </div>
+
+                <div class="item-date" contenteditable="true">
+                    ۳ ماه · تا کنون
+                </div>
+
+            </div>
+
+            <div class="item-sub" contenteditable="true">
+                ایران
+            </div>
+
+            <div class="item-desc" contenteditable="true">
+                طراحی و پیاده‌سازی سایت‌های وردپرسی برای پروژه‌های مختلف شرکت.
+                شخصی‌سازی و توسعه قابلیت‌های اختصاصی وردپرس با کمک ابزارهای
+                هوش مصنوعی و مستندات فنی.
+            </div>
+
+        </div>
+
+
+        <div class="item">
+
+            <button class="del-btn">✕</button>
+
+            <div class="item-top">
+
+                <div class="item-role" contenteditable="true">
+                    طراح سایت — ایماژ همراه
+                </div>
+
+                <div class="item-date" contenteditable="true">
+                    مهر ۱۴۰۴ تا کنون
+                </div>
+
+            </div>
+
+            <div class="item-sub" contenteditable="true">
+                ایران، تهران
+            </div>
+
+            <div class="item-desc" contenteditable="true">
+                طراحی، توسعه و مدیریت بخش‌های مختلف سایت وردپرسی
+                و بهینه‌سازی تجربه کاربری.
+            </div>
+
+        </div>
+
+
+        <div class="item">
+
+            <button class="del-btn">✕</button>
+
+            <div class="item-top">
+
+                <div class="item-role" contenteditable="true">
+                    ادمین و طراح سایت — آرسل اکسسوری
+                </div>
+
+                <div class="item-date" contenteditable="true">
+                    فروردین ۱۴۰۴ تا کنون
+                </div>
+
+            </div>
+
+            <div class="item-sub" contenteditable="true">
+                ایران، مشهد
+            </div>
+
+            <div class="item-desc" contenteditable="true">
+                مدیریت، طراحی و پشتیبانی سایت فروشگاهی،
+                درج و مدیریت محصولات و بهینه‌سازی صفحات.
+            </div>
+
+        </div>
+
+
+        <div class="item">
+
+            <button class="del-btn">✕</button>
+
+            <div class="item-top">
+
+                <div class="item-role" contenteditable="true">
+                    ادمین و پشتیبان سایت — محصولات ارگانیک اکسیژن
+                </div>
+
+                <div class="item-date" contenteditable="true">
+                    تا کنون
+                </div>
+
+            </div>
+
+            <div class="item-sub" contenteditable="true">
+                ایران
+            </div>
+
+            <div class="item-desc" contenteditable="true">
+                پشتیبانی فنی و به‌روزرسانی سایت، انجام سئوی پایه،
+                تحقیق کلمات کلیدی و بهینه‌سازی عنوان و متادیتا.
+            </div>
+
+        </div>
+
+
+        <div class="item">
+
+            <button class="del-btn">✕</button>
+
+            <div class="item-top">
+
+                <div class="item-role" contenteditable="true">
+                    ادمین سایت — دلین شاپ
+                </div>
+
+                <div class="item-date" contenteditable="true">
+                    اردیبهشت تا خرداد ۱۴۰۴
+                </div>
+
+            </div>
+
+            <div class="item-sub" contenteditable="true">
+                ایران، مشهد
+            </div>
+
+            <div class="item-desc" contenteditable="true">
+                مدیریت محتوا و پشتیبانی سایت فروشگاهی.
+            </div>
+
+        </div>
+
+
+        <div class="item">
+
+            <button class="del-btn">✕</button>
+
+            <div class="item-top">
+
+                <div class="item-role" contenteditable="true">
+                    کارآموز طراحی سایت — سیب سبز
+                </div>
+
+                <div class="item-date" contenteditable="true">
+                    اسفند ۱۴۰۳ تا خرداد ۱۴۰۴
+                </div>
+
+            </div>
+
+            <div class="item-sub" contenteditable="true">
+                ایران، تهران
+            </div>
+
+            <div class="item-desc" contenteditable="true">
+                آشنایی عملی با طراحی سایت، وردپرس و ساخت صفحات وب.
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <button class="add-btn" id="addExp">
+        + افزودن سابقه شغلی
+    </button>
+
+</section>
+
+
+<!-- EDUCATION -->
+
+<section class="sec">
+
+    <h2 class="sec-title">
+        سوابق تحصیلی
+    </h2>
+
+    <div id="eduList">
+
+        <div class="item">
+
+            <button class="del-btn">✕</button>
+
+            <div class="edu-title" contenteditable="true">
+                کارشناسی - فناوری اطلاعات IT
+            </div>
+
+            <div class="edu-sub" contenteditable="true">
+                دانشگاه فنی و حرفه‌ای دکتر شریعتی تهران
+            </div>
+
+            <div class="edu-extra" contenteditable="true">
+                در حال تحصیل · معدل: ۱۸
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="add-btn" id="addEdu">
+        + افزودن سابقه تحصیلی
+    </button>
+
+</section>
+
+
+<!-- COURSES -->
+
+<section class="sec">
+
+    <h2 class="sec-title">
+        دوره‌های آموزشی
+    </h2>
+
+    <div id="courseList">
+
+
+        <div class="item">
+
+            <button class="del-btn">✕</button>
+
+            <div class="edu-title" contenteditable="true">
+                آموزش جامع سرچ کنسول گوگل
+            </div>
+
+            <div class="edu-sub" contenteditable="true">
+                مکتب خونه · ۱۰ ساعت · ۱۴۰۴
+            </div>
+
+            <div class="edu-extra" contenteditable="true">
+                مدرس: پوریا آریافر
+            </div>
+
+        </div>
+
+
+        <div class="item">
+
+            <button class="del-btn">✕</button>
+
+            <div class="edu-title" contenteditable="true">
+                آموزش جامع گوگل آنالیتیکس ۴
+            </div>
+
+            <div class="edu-sub" contenteditable="true">
+                مکتب خونه · ۱۱ ساعت · ۱۴۰۴
+            </div>
+
+            <div class="edu-extra" contenteditable="true">
+                مدرس: محمد رخشانی‌زاده
+            </div>
+
+        </div>
+
+
+        <div class="item">
+
+            <button class="del-btn">✕</button>
+
+            <div class="edu-title" contenteditable="true">
+                تحقیق کلمات کلیدی برای سئو
+            </div>
+
+            <div class="edu-sub" contenteditable="true">
+                مکتب خونه · ۱۶ ساعت · ۱۴۰۴
+            </div>
+
+            <div class="edu-extra" contenteditable="true">
+                مدرس: عادل طالبی
+            </div>
+
+        </div>
+
+
+        <div class="item">
+
+            <button class="del-btn">✕</button>
+
+            <div class="edu-title" contenteditable="true">
+                آموزش سئو کاربردی
+            </div>
+
+            <div class="edu-sub" contenteditable="true">
+                مکتب خونه · ۲۶ ساعت · ۱۴۰۴
+            </div>
+
+            <div class="edu-extra" contenteditable="true">
+                مدرس: حامد قربانی
+            </div>
+
+        </div>
+
+
+    </div>
+
+    <button class="add-btn" id="addCourse">
+        + افزودن دوره
+    </button>
+
+</section>
+
+
+<!-- LANGUAGES -->
+
+<section class="sec">
+
+    <h2 class="sec-title">
+        زبان‌های خارجی
+    </h2>
+
+    <div class="chips" id="langList">
+
+        <div class="chip">
+
+            <span contenteditable="true">
+                انگلیسی
+            </span>
+
+            <span class="lvl" contenteditable="true">
+                متوسط
+            </span>
+
+            <button class="del-chip">
+                ✕
+            </button>
+
+        </div>
+
+    </div>
+
+    <button class="add-btn" id="addLang">
+        + افزودن زبان
+    </button>
+
+</section>
+
+
+<!-- SOFTWARE -->
+
+<section class="sec">
+
+    <h2 class="sec-title">
+        نرم‌افزارها و مهارت‌ها
+    </h2>
+
+    <div class="chips" id="softwareGrid">
+
+
+        <div class="chip">
+            <span contenteditable="true">WordPress</span>
+            <span class="lvl" contenteditable="true">پیشرفته</span>
+            <button class="del-chip">✕</button>
+        </div>
+
+
+        <div class="chip">
+            <span contenteditable="true">Elementor</span>
+            <span class="lvl" contenteditable="true">پیشرفته</span>
+            <button class="del-chip">✕</button>
+        </div>
+
+
+        <div class="chip">
+            <span contenteditable="true">HTML & CSS</span>
+            <span class="lvl" contenteditable="true">متوسط</span>
+            <button class="del-chip">✕</button>
+        </div>
+
+
+        <div class="chip">
+            <span contenteditable="true">MySQL</span>
+            <span class="lvl" contenteditable="true">متوسط</span>
+            <button class="del-chip">✕</button>
+        </div>
+
+
+        <div class="chip">
+            <span contenteditable="true">Google Search Console</span>
+            <span class="lvl" contenteditable="true">متوسط</span>
+            <button class="del-chip">✕</button>
+        </div>
+
+
+        <div class="chip">
+            <span contenteditable="true">Google Analytics</span>
+            <span class="lvl" contenteditable="true">مقدماتی</span>
+            <button class="del-chip">✕</button>
+        </div>
+
+
+        <div class="chip">
+            <span contenteditable="true">Adobe Illustrator</span>
+            <span class="lvl" contenteditable="true">متوسط</span>
+            <button class="del-chip">✕</button>
+        </div>
+
+
+        <div class="chip">
+            <span contenteditable="true">Adobe Photoshop</span>
+            <span class="lvl" contenteditable="true">مقدماتی</span>
+            <button class="del-chip">✕</button>
+        </div>
+
+
+        <div class="chip">
+            <span contenteditable="true">Microsoft Word</span>
+            <span class="lvl" contenteditable="true">متوسط</span>
+            <button class="del-chip">✕</button>
+        </div>
+
+
+        <div class="chip">
+            <span contenteditable="true">Microsoft Excel</span>
+            <span class="lvl" contenteditable="true">مقدماتی</span>
+            <button class="del-chip">✕</button>
+        </div>
+
+
+        <div class="chip">
+            <span contenteditable="true">Python</span>
+            <span class="lvl" contenteditable="true">مقدماتی</span>
+            <button class="del-chip">✕</button>
+        </div>
+
+
+    </div>
+
+    <button class="add-btn" id="addSoft">
+        + افزودن مهارت
+    </button>
+
+</section>
+
+
+</main>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="side-col">
+
+
+<!-- PERSONAL -->
+
+<section class="sec">
+
+    <h2 class="sec-title">
+        مشخصات فردی
+    </h2>
+
+    <div class="info-box">
+
+        <div class="info-row">
+            <span class="k">سن</span>
+            <span class="v" contenteditable="true">
+                ۲۱ سال
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="k">جنسیت</span>
+            <span class="v" contenteditable="true">
+                زن
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="k">استان</span>
+            <span class="v" contenteditable="true">
+                خراسان رضوی
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="k">شهر</span>
+            <span class="v" contenteditable="true">
+                مشهد
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="k">وضعیت تأهل</span>
+            <span class="v" contenteditable="true">
+                مجرد
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="sec">
+
+    <h2 class="sec-title">
+        اطلاعات تماس
+    </h2>
+
+    <div class="info-box">
+
+        <div class="info-row">
+            <span class="k">موبایل</span>
+            <span class="v" contenteditable="true">
+                ۰۹۳۸۰۸۰۴۲۷۶
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="k">ایمیل</span>
+            <span
+                class="v"
+                contenteditable="true"
+                dir="ltr"
+            >
+                format1948@gmail.com
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WORK -->
+
+<section class="sec">
+
+    <h2 class="sec-title">
+        حقوق و سابقه
+    </h2>
+
+    <div class="info-box">
+
+        <div class="info-row">
+            <span class="k">سابقه کاری</span>
+            <span class="v" contenteditable="true">
+                ۱ سال
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="k">حقوق</span>
+            <span class="v" contenteditable="true">
+                ۱۲ - ۱۵ میلیون
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STAT -->
+
+<section class="sec">
+
+    <div class="stat-box">
+
+        <div class="num" contenteditable="true">
+            +۲۰
+        </div>
+
+        <div class="lbl" contenteditable="true">
+            سایت طراحی‌شده
+        </div>
+
+    </div>
+
+</section>
+
+
+</aside>
+
+</div>
+
+
+<!-- =====================================================
+     PORTFOLIO
+===================================================== -->
+
+<div class="portfolio-section">
+
+<section class="sec">
+
+    <h2 class="sec-title">
+        نمونه‌کارهای طراحی سایت
+    </h2>
+
+    <div class="portfolio-grid" id="pfGrid">
+
+
+        <div class="pf-card">
+
+            <button class="del-btn">✕</button>
+
+            <div class="pf-name" contenteditable="true">
+                نوین دیدگان استور
+            </div>
+
+            <a
+                href="https://novindideganstore.ir"
+                target="_blank"
+                rel="noopener noreferrer"
+                contenteditable="true"
+            >
+                novindideganstore.ir
+            </a>
+
+        </div>
+
+
+        <div class="pf-card">
+
+            <button class="del-btn">✕</button>
+
+            <div class="pf-name" contenteditable="true">
+                آرسل شاپ
+            </div>
+
+            <a
+                href="https://arselshop.ir"
+                target="_blank"
+                rel="noopener noreferrer"
+                contenteditable="true"
+            >
+                arselshop.ir
+            </a>
+
+        </div>
+
+
+        <div class="pf-card">
+
+            <button class="del-btn">✕</button>
+
+            <div class="pf-name" contenteditable="true">
+                هلما کالکشن
+            </div>
+
+            <a
+                href="https://helma-collection.ir"
+                target="_blank"
+                rel="noopener noreferrer"
+                contenteditable="true"
+            >
+                helma-collection.ir
+            </a>
+
+        </div>
+
+
+        <div class="pf-card">
+
+            <button class="del-btn">✕</button>
+
+            <div class="pf-name" contenteditable="true">
+                تکنو سلامت
+            </div>
+
+            <a
+                href="https://technosalamat.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                contenteditable="true"
+            >
+                technosalamat.com
+            </a>
+
+        </div>
+
+
+        <div class="pf-card">
+
+            <button class="del-btn">✕</button>
+
+            <div class="pf-name" contenteditable="true">
+                دی‌جی درگاهان
+            </div>
+
+            <a
+                href="https://djdargahan.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                contenteditable="true"
+            >
+                djdargahan.com
+            </a>
+
+        </div>
+
+
+        <div class="pf-card">
+
+            <button class="del-btn">✕</button>
+
+            <div class="pf-name" contenteditable="true">
+                درگاهان گجت
+            </div>
+
+            <a
+                href="https://dargahangadget.ir"
+                target="_blank"
+                rel="noopener noreferrer"
+                contenteditable="true"
+            >
+                dargahangadget.ir
+            </a>
+
+        </div>
+
+
+        <div class="pf-card">
+
+            <button class="del-btn">✕</button>
+
+            <div class="pf-name" contenteditable="true">
+                ایماژ همراه
+            </div>
+
+            <a
+                href="https://emazhhamrah.ir"
+                target="_blank"
+                rel="noopener noreferrer"
+                contenteditable="true"
+            >
+                emazhhamrah.ir
+            </a>
+
+        </div>
+
+
+        <div class="pf-card">
+
+            <button class="del-btn">✕</button>
+
+            <div class="pf-name" contenteditable="true">
+                محسن پرفیومر
+            </div>
+
+            <a
+                href="https://mohsenperfumer.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                contenteditable="true"
+            >
+                mohsenperfumer.com
+            </a>
+
+        </div>
+
+
+        <div class="pf-card">
+
+            <button class="del-btn">✕</button>
+
+            <div class="pf-name" contenteditable="true">
+                مزون لوکس
+            </div>
+
+            <a
+                href="https://mezoonlux.ir"
+                target="_blank"
+                rel="noopener noreferrer"
+                contenteditable="true"
+            >
+                mezoonlux.ir
+            </a>
+
+        </div>
+
+
+        <div class="pf-card">
+
+            <button class="del-btn">✕</button>
+
+            <div class="pf-name" contenteditable="true">
+                رقص قلم
+            </div>
+
+            <a
+                href="https://raghseqalam.ir"
+                target="_blank"
+                rel="noopener noreferrer"
+                contenteditable="true"
+            >
+                raghseqalam.ir
+            </a>
+
+        </div>
+
+
+        <div class="pf-card">
+
+            <button class="del-btn">✕</button>
+
+            <div class="pf-name" contenteditable="true">
+                پوشش نوین پلاستیک
+            </div>
+
+            <a
+                href="https://poosheshnovinplastic.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                contenteditable="true"
+            >
+                poosheshnovinplastic.com
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <button class="add-btn" id="addPf">
+        + افزودن نمونه کار
+    </button>
+
+</section>
+
+</div>
+
+</div>
+
+
+<div class="hint">
+    💡 برای ویرایش رزومه روی «ویرایش» کلیک کنید.
+    تغییرات در مرورگر ذخیره می‌شوند.
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+(function(){
+
+"use strict";
+
+
+/* =====================================================
+   CONSTANTS
+===================================================== */
+
+const STORAGE_KEY = "asal-resume-data-v3";
+const HASH_KEY = "asal-resume-edit-hash-v3";
+
+let editing = false;
+
+
+/* =====================================================
+   HELPERS
+===================================================== */
+
+function setEditable(state){
+
+    document.querySelectorAll("[contenteditable]").forEach(el => {
+
+        el.setAttribute(
+            "contenteditable",
+            state ? "true" : "false"
+        );
+
+    });
+
+}
+
+
+function createElement(html){
+
+    const template =
+        document.createElement("template");
+
+    template.innerHTML = html.trim();
+
+    return template.content.firstElementChild;
+
+}
+
+
+/* =====================================================
+   PASSWORD
+===================================================== */
+
+async function sha256(text){
+
+    const data =
+        new TextEncoder().encode(text);
+
+    const buffer =
+        await crypto.subtle.digest(
+            "SHA-256",
+            data
+        );
+
+    return Array.from(
+        new Uint8Array(buffer)
+    )
+    .map(
+        b => b.toString(16).padStart(2,"0")
+    )
+    .join("");
+
+}
+
+
+async function requestAccess(){
+
+    const saved =
+        localStorage.getItem(HASH_KEY);
+
+
+    if(!saved){
+
+        const first =
+            prompt(
+                "🔐 برای اولین بار یک رمز عبور تعیین کنید:"
+            );
+
+        if(!first) return false;
+
+
+        const second =
+            prompt(
+                "🔐 رمز عبور را دوباره وارد کنید:"
+            );
+
+
+        if(first !== second){
+
+            alert("❌ رمزها یکسان نیستند.");
+
+            return false;
+
+        }
+
+
+        localStorage.setItem(
+            HASH_KEY,
+            await sha256(first)
+        );
+
+        return true;
+
+    }
+
+
+    const password =
+        prompt(
+            "🔐 رمز ورود به حالت ویرایش:"
+        );
+
+
+    if(password === null)
+        return false;
+
+
+    const hash =
+        await sha256(password);
+
+
+    if(hash !== saved){
+
+        alert("❌ رمز عبور اشتباه است.");
+
+        return false;
+
+    }
+
+
+    return true;
+
+}
+
+
+/* =====================================================
+   EDIT MODE
+===================================================== */
+
+const btnEdit =
+    document.getElementById("btnEdit");
+
+const statusText =
+    document.getElementById("statusText");
+
+
+btnEdit.addEventListener(
+    "click",
+    async function(){
+
+        if(!editing){
+
+            const access =
+                await requestAccess();
+
+            if(!access) return;
+
+
+            editing = true;
+
+            document.body.classList.add("editing");
+
+            setEditable(true);
+
+            btnEdit.classList.add("active");
+
+            btnEdit.innerHTML =
+                "🔒 <span>پایان ویرایش</span>";
+
+            statusText.textContent =
+                "✏️ حالت ویرایش فعال است";
+
+            statusText.style.color =
+                "var(--accent)";
+
+        }
+
+        else{
+
+            editing = false;
+
+            document.body.classList.remove("editing");
+
+            setEditable(false);
+
+            btnEdit.classList.remove("active");
+
+            btnEdit.innerHTML =
+                "🔓 <span>ویرایش</span>";
+
+            statusText.textContent =
+                "👁️ حالت نمایش";
+
+            statusText.style.color = "";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   DESIGN
+===================================================== */
+
+const designPanel =
+    document.getElementById("designPanel");
+
+const btnDesign =
+    document.getElementById("btnDesign");
+
+
+btnDesign.addEventListener(
+    "click",
+    function(){
+
+        designPanel.classList.toggle("open");
+
+    }
+);
+
+
+/* =====================================================
+   PRINT
+===================================================== */
+
+document
+    .getElementById("btnPrint")
+    .addEventListener(
+        "click",
+        () => window.print()
+    );
+
+
+/* =====================================================
+   DELETE
+===================================================== */
+
+document.addEventListener(
+    "click",
+    function(e){
+
+        if(
+            e.target.classList.contains("del-btn")
+        ){
+
+            const item =
+                e.target.closest(
+                    ".item,.pf-card"
+                );
+
+            if(
+                item &&
+                confirm("⚠️ این مورد حذف شود؟")
+            ){
+
+                item.remove();
+
+                saveState();
+
+            }
+
+        }
+
+
+        if(
+            e.target.classList.contains("del-chip")
+        ){
+
+            const chip =
+                e.target.closest(".chip");
+
+            if(
+                chip &&
+                confirm("⚠️ این مورد حذف شود؟")
+            ){
+
+                chip.remove();
+
+                saveState();
+
+            }
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   ADD EXPERIENCE
+===================================================== */
+
+document
+.getElementById("addExp")
+.addEventListener(
+    "click",
+    function(){
+
+        const el = createElement(`
+
+            <div class="item">
+
+                <button class="del-btn">✕</button>
+
+                <div class="item-top">
+
+                    <div class="item-role"
+                         contenteditable="true">
+
+                        عنوان شغلی — نام شرکت
+
+                    </div>
+
+                    <div class="item-date"
+                         contenteditable="true">
+
+                        تاریخ شروع تا پایان
+
+                    </div>
+
+                </div>
+
+                <div class="item-sub"
+                     contenteditable="true">
+
+                    شهر
+
+                </div>
+
+                <div class="item-desc"
+                     contenteditable="true">
+
+                    توضیحات سابقه کاری...
+
+                </div>
+
+            </div>
+
+        `);
+
+
+        document
+            .getElementById("expList")
+            .appendChild(el);
+
+        saveState();
+
+    }
+);
+
+
+/* =====================================================
+   ADD EDUCATION
+===================================================== */
+
+document
+.getElementById("addEdu")
+.addEventListener(
+    "click",
+    function(){
+
+        const el = createElement(`
+
+            <div class="item">
+
+                <button class="del-btn">✕</button>
+
+                <div class="edu-title"
+                     contenteditable="true">
+
+                    مقطع — رشته تحصیلی
+
+                </div>
+
+                <div class="edu-sub"
+                     contenteditable="true">
+
+                    نام دانشگاه
+
+                </div>
+
+                <div class="edu-extra"
+                     contenteditable="true">
+
+                    وضعیت تحصیل · معدل
+
+                </div>
+
+            </div>
+
+        `);
+
+
+        document
+            .getElementById("eduList")
+            .appendChild(el);
+
+        saveState();
+
+    }
+);
+
+
+/* =====================================================
+   ADD COURSE
+===================================================== */
+
+document
+.getElementById("addCourse")
+.addEventListener(
+    "click",
+    function(){
+
+        const el = createElement(`
+
+            <div class="item">
+
+                <button class="del-btn">✕</button>
+
+                <div class="edu-title"
+                     contenteditable="true">
+
+                    نام دوره
+
+                </div>
+
+                <div class="edu-sub"
+                     contenteditable="true">
+
+                    برگزارکننده · مدت دوره
+
+                </div>
+
+                <div class="edu-extra"
+                     contenteditable="true">
+
+                    مدرس
+
+                </div>
+
+            </div>
+
+        `);
+
+
+        document
+            .getElementById("courseList")
+            .appendChild(el);
+
+        saveState();
+
+    }
+);
+
+
+/* =====================================================
+   ADD LANGUAGE
+===================================================== */
+
+document
+.getElementById("addLang")
+.addEventListener(
+    "click",
+    function(){
+
+        const el = createElement(`
+
+            <div class="chip">
+
+                <span contenteditable="true">
+                    زبان
+                </span>
+
+                <span class="lvl"
+                      contenteditable="true">
+
+                    سطح
+
+                </span>
+
+                <button class="del-chip">
+                    ✕
+                </button>
+
+            </div>
+
+        `);
+
+
+        document
+            .getElementById("langList")
+            .appendChild(el);
+
+        saveState();
+
+    }
+);
+
+
+/* =====================================================
+   ADD SOFTWARE
+===================================================== */
+
+document
+.getElementById("addSoft")
+.addEventListener(
+    "click",
+    function(){
+
+        const el = createElement(`
+
+            <div class="chip">
+
+                <span contenteditable="true">
+                    مهارت
+                </span>
+
+                <span class="lvl"
+                      contenteditable="true">
+
+                    سطح
+
+                </span>
+
+                <button class="del-chip">
+                    ✕
+                </button>
+
+            </div>
+
+        `);
+
+
+        document
+            .getElementById("softwareGrid")
+            .appendChild(el);
+
+        saveState();
+
+    }
+);
+
+
+/* =====================================================
+   ADD PORTFOLIO
+===================================================== */
+
+document
+.getElementById("addPf")
+.addEventListener(
+    "click",
+    function(){
+
+        const el = createElement(`
+
+            <div class="pf-card">
+
+                <button class="del-btn">
+                    ✕
+                </button>
+
+                <div class="pf-name"
+                     contenteditable="true">
+
+                    نام پروژه
+
+                </div>
+
+                <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    contenteditable="true"
+                >
+                    آدرس سایت
+                </a>
+
+            </div>
+
+        `);
+
+
+        document
+            .getElementById("pfGrid")
+            .appendChild(el);
+
+        saveState();
+
+    }
+);
+
+
+/* =====================================================
+   COLOR SETTINGS
+===================================================== */
+
+const root =
+    document.documentElement;
+
+
+const colorMap = {
+
+    cPrimary:"--primary",
+
+    cSunset:"--accent",
+
+    cTeal:"--teal",
+
+    cInk:"--ink"
+
+};
+
+
+Object.entries(colorMap)
+.forEach(
+    ([id,property]) => {
+
+        const input =
+            document.getElementById(id);
+
+
+        input.addEventListener(
+            "input",
+            function(){
+
+                root.style.setProperty(
+                    property,
+                    this.value
+                );
+
+                saveState();
+
+            }
+        );
+
+    }
+);
+
+
+/* =====================================================
+   FONT
+===================================================== */
+
+const fontSelect =
+    document.getElementById("fontSelect");
+
+
+fontSelect.addEventListener(
+    "change",
+    function(){
+
+        root.style.setProperty(
+            "--font-display",
+            this.value
+        );
+
+        root.style.setProperty(
+            "--font-body",
+            this.value
+        );
+
+        saveState();
+
+    }
+);
+
+
+/* =====================================================
+   RESET DESIGN
+===================================================== */
+
+document
+.getElementById("btnReset")
+.addEventListener(
+    "click",
+    function(){
+
+        const defaults = {
+
+            "--primary":"#7657E8",
+
+            "--accent":"#FF7054",
+
+            "--teal":"#20B8A5",
+
+            "--ink":"#171522",
+
+            "--font-display":
+                "'Vazirmatn',sans-serif",
+
+            "--font-body":
+                "'Vazirmatn',sans-serif"
+
+        };
+
+
+        Object.entries(defaults)
+        .forEach(
+            ([key,value]) => {
+
+                root.style.setProperty(
+                    key,
+                    value
+                );
+
+            }
+        );
+
+
+        fontSelect.value =
+            "'Vazirmatn',sans-serif";
+
+
+        syncColors();
+
+        saveState();
+
+    }
+);
+
+
+/* =====================================================
+   SYNC COLOR INPUTS
+===================================================== */
+
+function syncColors(){
+
+    Object.entries(colorMap)
+    .forEach(
+        ([id,property]) => {
+
+            const value =
+                getComputedStyle(root)
+                .getPropertyValue(property)
+                .trim();
+
+            const input =
+                document.getElementById(id);
+
+            if(
+                value &&
+                /^#[0-9A-Fa-f]{6}$/.test(value)
+            ){
+
+                input.value = value;
+
+            }
+
+        }
+    );
+
+}
+
+syncColors();
+
+
+/* =====================================================
+   SAVE
+===================================================== */
+
+function saveState(){
+
+    try{
+
+        const page =
+            document.getElementById("resumePage");
+
+
+        const state = {
+
+            html:
+                page.innerHTML,
+
+            vars:{
+
+                primary:
+                    root.style
+                    .getPropertyValue("--primary"),
+
+                accent:
+                    root.style
+                    .getPropertyValue("--accent"),
+
+                teal:
+                    root.style
+                    .getPropertyValue("--teal"),
+
+                ink:
+                    root.style
+                    .getPropertyValue("--ink"),
+
+                fontDisplay:
+                    root.style
+                    .getPropertyValue("--font-display"),
+
+                fontBody:
+                    root.style
+                    .getPropertyValue("--font-body")
+
+            }
+
+        };
+
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(state)
+        );
+
+
+        statusText.textContent =
+            "💾 ذخیره شد ✓";
+
+        statusText.style.color =
+            "var(--teal)";
+
+
+        setTimeout(
+            function(){
+
+                statusText.textContent =
+                    editing
+                    ? "✏️ حالت ویرایش فعال است"
+                    : "👁️ حالت نمایش";
+
+                statusText.style.color =
+                    editing
+                    ? "var(--accent)"
+                    : "";
+
+            },
+            1400
+        );
+
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        alert(
+            "❌ ذخیره‌سازی انجام نشد."
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   LOAD
+===================================================== */
+
+function loadState(){
+
+    try{
+
+        const raw =
+            localStorage.getItem(
+                STORAGE_KEY
+            );
+
+
+        if(!raw) return;
+
+
+        const state =
+            JSON.parse(raw);
+
+
+        const page =
+            document.getElementById(
+                "resumePage"
+            );
+
+
+        if(state.html){
+
+            page.innerHTML =
+                state.html;
+
+        }
+
+
+        if(state.vars){
+
+            const v =
+                state.vars;
+
+
+            if(v.primary)
+                root.style.setProperty(
+                    "--primary",
+                    v.primary
+                );
+
+
+            if(v.accent)
+                root.style.setProperty(
+                    "--accent",
+                    v.accent
+                );
+
+
+            if(v.teal)
+                root.style.setProperty(
+                    "--teal",
+                    v.teal
+                );
+
+
+            if(v.ink)
+                root.style.setProperty(
+                    "--ink",
+                    v.ink
+                );
+
+
+            if(v.fontDisplay)
+                root.style.setProperty(
+                    "--font-display",
+                    v.fontDisplay
+                );
+
+
+            if(v.fontBody)
+                root.style.setProperty(
+                    "--font-body",
+                    v.fontBody
+                );
+
+        }
+
+
+        setEditable(editing);
+
+        syncColors();
+
+
+    }
+
+    catch(error){
+
+        console.error(
+            "Load error:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   AUTO SAVE
+===================================================== */
+
+document.addEventListener(
+    "input",
+    function(e){
+
+        if(
+            editing &&
+            e.target.closest(
+                '[contenteditable="true"]'
+            )
+        ){
+
+            clearTimeout(
+                window.resumeSaveTimer
+            );
+
+
+            window.resumeSaveTimer =
+                setTimeout(
+                    saveState,
+                    500
+                );
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   SAVE BUTTON
+===================================================== */
+
+document
+.getElementById("btnSave")
+.addEventListener(
+    "click",
+    saveState
+);
+
+
+/* =====================================================
+   KEYBOARD
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(e){
+
+        if(
+            (e.ctrlKey || e.metaKey) &&
+            e.key.toLowerCase() === "s"
+        ){
+
+            e.preventDefault();
+
+            saveState();
+
+        }
+
+
+        if(
+            e.key === "Escape" &&
+            designPanel.classList.contains("open")
+        ){
+
+            designPanel.classList.remove("open");
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+loadState();
+
+
+})();
+
+</script>
+
+</body>
+</html>
